@@ -2,7 +2,7 @@ name: Rust
 
 on:
   push:
-    branches: [ "master" ]
+    branches: [ "master", "fix/black-screen" ]
   pull_request:
     branches: [ "master" ]
 permissions:
