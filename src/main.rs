@@ -558,5 +558,9 @@ impl eframe::App for LauncherApp {
             };
             exit(0);
         }
+
+        // Diagnostic: keep the native window repainting while idle.
+        // If this prevents the black frame, investigate reactive repaint scheduling.
+        ctx.request_repaint_after(Duration::from_millis(100));
     }
 }
