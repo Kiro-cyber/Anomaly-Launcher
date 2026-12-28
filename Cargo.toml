@@ -4,7 +4,9 @@ version = "1.0.0"
 edition = "2024"
 
 [dependencies]
-eframe = {version = "0.27.2", features = ["glow", "default_fonts"], default-features = false}
+eframe = { version = "0.27.2", features = ["wgpu", "default_fonts"], default-features = false }
+# eframe 0.27.2 disables wgpu backend features by default; enable DirectX 12 on Windows.
+wgpu = { version = "0.19.1", default-features = false, features = ["dx12"] }
 rfd = { version = "0.14.1", default-features = false }
 serde = { version = "1.0.203", features = ["derive"] }
 toml = "0.8.14"
