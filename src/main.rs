@@ -102,7 +102,7 @@ fn main() -> eframe::Result<()> {
         .with_resizable(false)
         .with_inner_size(if !config.launcherregmode { Vec2 { x: 1200.0, y: 675.0 }}else{Vec2 { x: 800.0, y: 450.0 }})
         .with_decorations(config.launcherregmode)
-        .with_transparent(true)
+        .with_transparent(false)
         .with_icon(arc_icon);
         
 
@@ -110,7 +110,9 @@ fn main() -> eframe::Result<()> {
         "Anomaly Launcher",
         eframe::NativeOptions {
             viewport,
-            vsync: false,
+            renderer: eframe::Renderer::Glow,
+            multisampling: 1,
+            vsync: true,
             centered: true,
             ..Default::default()
         },
@@ -240,17 +242,25 @@ fn set_custom_interaction(ctx: &egui::Context) {
 use egui::Frame;
 impl eframe::App for LauncherApp {
     fn clear_color(&self, _visuals: &egui::Visuals) -> [f32; 4] {
-        [0.0, 0.0, 0.0, 0.0]}
+        [0.08, 0.08, 0.08, 1.0]
+    }
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         let panel_frame = Frame::default().fill(egui::Color32::TRANSPARENT);
-        if let Some(texture) = &self.background_texture {
-            egui::CentralPanel::default().frame(panel_frame).show(ctx, |ui| {
-                // stretch background image to fit
-                let rect = ui.max_rect();
-                ui.put(rect, egui::Image::new(texture));
-            });
-        }
         egui::CentralPanel::default().frame(panel_frame).show(ctx, |ui| {
+            // Draw the background and all launcher controls in the same panel.
+            if let Some(texture) = &self.background_texture {
+                let rect = ui.max_rect();
+                ui.painter().image(
+                    texture.id(),
+                    rect,
+                    egui::Rect::from_min_max(
+                        egui::Pos2::ZERO,
+                        egui::Pos2::new(1.0, 1.0),
+                    ),
+                    egui::Color32::WHITE,
+                );
+            }
+
             //MAIN CONTENT
             
             ui.horizontal(|ui| {
